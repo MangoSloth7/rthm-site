@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTHM — Household & Wellness, in rhythm</title>
+  <meta name="description" content="RTHM brings your daily schedule, medications, family tasks, and shopping lists into one calm, beautifully organised app." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #F5EFE4;
+      --cream-chip:   #EDE4D3;
+      --cream-border: #D4C9B5;
+      --navy:         #1E3A5F;
+      --navy-mid:     #2A4A6F;
+      --text:         #171717;
+      --text-muted:   #706050;
+      --text-sub:     #A0977F;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245,239,228,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cream-border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; letter-spacing: 2px; color: var(--navy); }
+    .nav-link  { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; }
+    .nav-link:hover { color: var(--navy); }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--navy);
+      color: var(--cream);
+      text-align: center;
+      padding: 80px 24px 72px;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(245,239,228,0.55);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: rgba(245,239,228,0.5); }
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(245,239,228,0.7);
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245,239,228,0.12);
+      border: 1px solid rgba(245,239,228,0.2);
+      color: rgba(245,239,228,0.6);
+      font-size: 0.8rem;
+      padding: 8px 20px;
+      border-radius: 999px;
+    }
+
+    /* ── Sections ── */
+    section { padding: 72px 24px; max-width: 900px; margin: 0 auto; }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    /* ── Feature grid ── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid var(--cream-border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--cream-chip);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .feature-icon svg { width: 20px; height: 20px; stroke: var(--navy); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .feature-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .feature-card p  { font-size: 0.875rem; color: var(--text-muted); }
+
+    /* ── Stat row ── */
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      border-top: 1px solid var(--cream-border);
+      border-bottom: 1px solid var(--cream-border);
+      padding: 40px 0;
+      margin: 64px 0;
+    }
+    .stat { flex: 1; min-width: 140px; }
+    .stat-value { font-size: 2rem; font-weight: 700; color: var(--navy); }
+    .stat-label { font-size: 0.85rem; color: var(--text-sub); margin-top: 2px; }
+
+    /* ── Privacy highlight ── */
+    .privacy-strip {
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 20px;
+      padding: 40px;
+      margin: 0 auto;
+      max-width: 900px;
+    }
+    .privacy-strip h2 { color: var(--cream); margin-bottom: 8px; }
+    .privacy-strip p  { color: rgba(245,239,228,0.65); font-size: 0.95rem; max-width: 500px; }
+    .privacy-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .privacy-pill {
+      background: rgba(245,239,228,0.1);
+      border: 1px solid rgba(245,239,228,0.18);
+      color: rgba(245,239,228,0.75);
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--cream-border);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+    footer a { color: var(--navy); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 56px 20px 52px; }
+      section { padding: 52px 20px; }
+      .privacy-strip { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <span class="nav-logo">RTHM</span>
+  <a class="nav-link" href="privacy-policy.html">Privacy Policy</a>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <p class="hero-eyebrow">iOS App</p>
+  <h1>Your household,<br><em>in rhythm.</em></h1>
+  <p>One calm place for your daily schedule, medications, family tasks, and shared shopping lists — beautifully organised, always in sync.</p>
+  <span class="badge">Available on TestFlight · Coming soon to the App Store</span>
+</div>
+
+<!-- Features -->
+<section>
+  <h2>Everything your household needs</h2>
+  <p class="section-sub">RTHM combines a visual daily timeline with medication tracking, family coordination, and shared lists — so nothing slips through the cracks.</p>
+
+  <div class="feature-grid">
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <h3>Visual day timeline</h3>
+      <p>A vertical time axis shows your entire day at a glance. Task blocks are proportional to their duration — see your free time clearly.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+      </div>
+      <h3>Medication tracking</h3>
+      <p>Log every dose with a single tap. Track stock levels, get low-supply alerts, and receive reminders at your scheduled dose times.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      </div>
+      <h3>Family sharing</h3>
+      <p>Invite family members, share routines and medications, and coordinate tasks — with role-based permissions for admins and members.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+      <h3>Shared shopping lists</h3>
+      <p>Live-synced lists across your household. Check off items together in real time — with recipe ingredients added automatically.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+      </div>
+      <h3>Smart reminders</h3>
+      <p>Configurable task reminders and medication dose alerts. Missed something? An overdue check-in nudges you to complete, skip, or reschedule.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Routine templates</h3>
+      <p>Build reusable routines — Morning, Work, Wind-down — with daily, weekly, monthly, or custom recurrence. Pause or resume any time.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Stats -->
+<div style="max-width: 900px; margin: 0 auto; padding: 0 24px;">
+  <div class="stat-row">
+    <div class="stat">
+      <div class="stat-value">One app</div>
+      <div class="stat-label">for schedule, meds & family</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">Real-time</div>
+      <div class="stat-label">sync across all devices</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">Offline</div>
+      <div class="stat-label">first — works without network</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">iOS 16+</div>
+      <div class="stat-label">iPhone, optimised for daily use</div>
+    </div>
+  </div>
+</div>
+
+<!-- Privacy -->
+<div style="padding: 0 24px 72px; max-width: 900px; margin: 0 auto;">
+  <div class="privacy-strip">
+    <h2>Built with privacy first</h2>
+    <p>Your health and household data stays yours. No advertising. No tracking. No third-party data sharing.</p>
+    <div class="privacy-list">
+      <span class="privacy-pill">Encrypted in transit and at rest</span>
+      <span class="privacy-pill">Row-level database security</span>
+      <span class="privacy-pill">No analytics or ad SDKs</span>
+      <span class="privacy-pill">Apple Sign In supported</span>
+      <span class="privacy-pill">Full data deletion on request</span>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 Epicolo &nbsp;·&nbsp; RTHM &nbsp;·&nbsp; <a href="privacy-policy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="mailto:concetto.mangano@gmail.com">Contact</a></p>
+</footer>
+
+</body>
+</html>
