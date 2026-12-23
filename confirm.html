@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex" />
+  <title>Confirm your email — RTHM</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #F5EFE4; color: #171717; line-height: 1.6; padding: 0 16px 64px; }
+    header { background: #1E3A5F; color: #F5EFE4; padding: 40px 24px; text-align: center; margin: 0 -16px 40px; }
+    header h1 { font-size: 1.6rem; }
+    main { max-width: 380px; margin: 0 auto; }
+    label { display: block; font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; font-size: 1rem; padding: 12px; margin-bottom: 18px; border: 1.5px solid #D4C9B5; border-radius: 10px; background: #fff; }
+    button, .button { display: block; width: 100%; font-size: 1rem; font-weight: 600; padding: 14px; border: 0; border-radius: 10px; background: #1E3A5F; color: #F5EFE4; text-align: center; text-decoration: none; cursor: pointer; }
+    button:disabled { opacity: 0.6; }
+    #message { margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <header><h1>Confirm your email</h1></header>
+  <main>
+    <p id="message" role="status" aria-live="polite">Confirming…</p>
+    <a id="open" class="button" href="rthm://" hidden>Open RTHM</a>
+    <noscript>Please turn on JavaScript to confirm your email.</noscript>
+  </main>
+  <script>
+    const API = 'https://gxfuosqtdtcwvkdtfpvs.supabase.co/auth/v1';
+    const KEY = 'sb_publishable__G3NXgl0yqDjpB-MfYUWzQ_pt5zdZDx';
+    const EXPIRED = 'This link has expired or has already been used. If you have already confirmed, just sign in to RTHM. If not, sign in and tap "Resend confirmation email" for a new link.';
+
+    const tokenHash = new URLSearchParams(location.hash.slice(1)).get('token_hash');
+    const say = (text) => { document.getElementById('message').textContent = text; };
+
+    async function confirmEmail() {
+      if (!tokenHash) return say(EXPIRED);
+      const res = await fetch(API + '/verify', {
+        method: 'POST',
+        headers: { apikey: KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'email', token_hash: tokenHash }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.error_code === 'otp_expired') return say(EXPIRED);
+      if (!res.ok) throw new Error(data.msg);
+
+      if (/iPhone|iPad/.test(navigator.userAgent)) {
+        // Hands the sign-in to the app, which already reads this kind of link.
+        const link = 'rthm://#' + new URLSearchParams({ access_token: data.access_token, refresh_token: data.refresh_token, type: 'signup' });
+        say('Your email is confirmed. Tap Open RTHM to continue.');
+        document.getElementById('open').href = link;
+        document.getElementById('open').hidden = false;
+        location.href = link;
+      } else {
+        say('Your email is confirmed. Now open RTHM on your phone and tap "I\'ve verified — sign in".');
+        fetch(API + '/logout?scope=local', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + data.access_token } }).catch(() => {});
+      }
+    }
+    confirmEmail().catch(() => say('Something went wrong. Check your connection and reload this page.'));
+  </script>
+</body>
+</html>
