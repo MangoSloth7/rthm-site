@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RQxCJ7pDRpiHoPNYyrFjKgtiVAOn1pAexSWO0koA9r4='; style-src 'unsafe-inline'; connect-src https://gxfuosqtdtcwvkdtfpvs.supabase.co; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex" />
   <title>Confirm your email — RTHM</title>
@@ -27,6 +28,9 @@
     <noscript>Please turn on JavaScript to confirm your email.</noscript>
   </main>
   <script>
+    // Do nothing inside someone else's page.
+    if (window.top !== window.self) throw new Error('framed');
+
     const API = 'https://gxfuosqtdtcwvkdtfpvs.supabase.co/auth/v1';
     const KEY = 'sb_publishable__G3NXgl0yqDjpB-MfYUWzQ_pt5zdZDx';
     const EXPIRED = 'This link has expired or has already been used. If you have already confirmed, just sign in to RTHM. If not, sign in and tap "Resend confirmation email" for a new link.';
@@ -45,16 +49,12 @@
       if (data.error_code === 'otp_expired') return say(EXPIRED);
       if (!res.ok) throw new Error(data.msg);
 
+      // Deliberately no automatic sign-in: a link someone else made could put this phone in their account.
+      fetch(API + '/logout?scope=local', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + data.access_token } }).catch(() => {});
+      say('Your email is confirmed. Open RTHM on your phone and sign in.');
       if (/iPhone|iPad/.test(navigator.userAgent)) {
-        // Hands the sign-in to the app, which already reads this kind of link.
-        const link = 'rthm://#' + new URLSearchParams({ access_token: data.access_token, refresh_token: data.refresh_token, type: 'signup' });
-        say('Your email is confirmed. Tap Open RTHM to continue.');
-        document.getElementById('open').href = link;
         document.getElementById('open').hidden = false;
-        location.href = link;
-      } else {
-        say('Your email is confirmed. Now open RTHM on your phone and tap "I\'ve verified — sign in".');
-        fetch(API + '/logout?scope=local', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + data.access_token } }).catch(() => {});
+        location.href = 'rthm://';
       }
     }
     confirmEmail().catch(() => say('Something went wrong. Check your connection and reload this page.'));
